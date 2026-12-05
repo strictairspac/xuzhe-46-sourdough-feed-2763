@@ -16,4 +16,32 @@ export type Parameters = Record<string, InputValue>
 export type Role = 'operator' | 'reviewer' | 'reader'
 export type Snapshot = { id: string; at: string; scenario: string; parameters: Parameters; inputs: string[]; result: Result }
 export type Handoff = { runId: string; at: string; note: string }
-export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role }
+
+export type Ingredient = 'flour' | 'water'
+export type ClaimSource = 'shift' | 'sync' | 'adjust'
+export type ScoopClaim = { ticketId: string; kind: Ingredient; at: string; source: ClaimSource }
+
+/** 一只已经落到盆里的勺；认领前它可能是粉，也可能是水，但不会两者都是。 */
+export type BowlScoop = {
+  id: string
+  /** 秤或离线勺签上的编号；同步、重试都以此找回原来那一勺。 */
+  ticketId: string
+  mass: number
+  claims: ScoopClaim[]
+  /** 人工核清后以该口径为准；未核清时由已收到的勺签推断。 */
+  resolvedKind?: Ingredient
+  resolvedAt?: string
+}
+
+/** 同一只盆里同时加粉和水；待认领的勺只占一份重量，认领不改变盆重。 */
+export type Bowl = {
+  id: string
+  targetFlour: number
+  targetWater: number
+  scoops: BowlScoop[]
+  startedAt: string
+  updatedAt: string
+}
+
+export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role; bowl: Bowl }
+export type BowlResult = { bowl: Bowl; error?: string; notice?: string }

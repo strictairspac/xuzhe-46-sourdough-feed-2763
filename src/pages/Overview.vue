@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { meta } from '../core/workspace'
+import { deriveBowl } from '../domain/bowl'
 import { evaluate } from '../domain/analysis'
 import { scenarios } from '../domain/controls'
 import { useWorkspace } from '../store'
@@ -8,6 +9,7 @@ import PlotPanel from '../components/PlotPanel.vue'
 
 const app = useWorkspace()
 const current = computed(() => app.state.runs[0]?.result ?? evaluate(app.state.items, scenarios[0].values))
+const bowl = computed(() => deriveBowl(app.state.bowl))
 </script>
 
 <template>
@@ -23,6 +25,7 @@ const current = computed(() => app.state.runs[0]?.result ?? evaluate(app.state.i
     <div class="overview-grid">
       <section class="panel"><h2>今日工作</h2><p>{{ meta.scenario }}</p><ol class="inline-list"><li v-for="step in meta.playbook.slice(0, 3)" :key="step">{{ step }}</li></ol></section>
       <section class="panel"><h2>工作区进度</h2><p>{{ app.state.items.length }} 条{{ meta.unit }} · {{ app.state.runs.length }} 份演算 · {{ app.state.handoffs.length }} 份已签发交接凭证</p>
+        <p>本盆{{ bowl.complete ? '已配齐' : bowl.pending.length ? '有待认领勺' : '仍在称量' }}：已定粉 {{ bowl.flour.toFixed(1) }} g、水 {{ bowl.water.toFixed(1) }} g，待认领 {{ bowl.pendingMass.toFixed(1) }} g。</p>
         <RouterLink class="app-link" to="/handoff">查看{{ meta.modules[3] }}</RouterLink>
       </section>
     </div>

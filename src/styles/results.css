@@ -36,3 +36,24 @@
 .plot-diagram polyline { stroke: var(--accent); stroke-width: 2.5px; fill: none; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .plot-diagram polyline[data-tone=neutral] { stroke: var(--muted); stroke-dasharray: 6 5; }
 .plot-diagram polyline[data-tone=warn] { stroke: var(--warn); }
+
+.bowl-panel { margin-bottom: 20px; }
+.bowl-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.bowl-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin: 14px 0; }
+.bowl-figures > div { background: var(--panel); padding: 12px 14px; }
+.bowl-figures dt { font-size: 12px; color: var(--muted); }
+.bowl-figures dd { margin: 2px 0 0; font: 600 19px var(--code); overflow-wrap: anywhere; }
+.bowl-safe { padding: 12px 15px; border-left: 4px solid var(--accent); background: var(--panel-strong); margin-bottom: 14px; }
+.bowl-safe p { margin: 0; color: var(--fg); }
+.bowl-safe strong { font-family: var(--code); color: var(--accent); }
+.bowl-safe small { display: block; margin-top: 5px; }
+.bowl-block { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 14px; }
+.bowl-block h3 small { font-weight: 400; color: var(--muted); margin-left: 6px; }
+.scoop-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.scoop-list li { display: flex; justify-content: space-between; align-items: start; gap: 12px; flex-wrap: wrap; border: 1px solid var(--line); background: var(--bg); padding: 10px 12px; }
+.scoop-copy { display: grid; gap: 2px; min-width: 0; }
+.scoop-copy small { font-size: 12px; overflow-wrap: anywhere; }
+.scoop-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.scoop-actions .app-button { min-height: 31px; padding-inline: 10px !important; font-size: 12px !important; }
+.bowl-foot { margin-top: 15px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.notice { margin: 10px 0 0; font-size: 13px; color: var(--good); }
